@@ -1,64 +1,35 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { FormsModule, NgForm } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-
-type RegisterDTO = { displayName: string; email: string; password: string; };
-type LoginDTO    = { email: string; password: string; };
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './app.component.html'
+  standalone: true, // ✅ חשוב מאוד
+  imports: [CommonModule, FormsModule], // ✅ כאן מוסיפים את ה-FormsModule
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'Dating App - Login / Register';
+  title = 'Dating App Client';
 
-  readonly apiBase = 'http://localhost:5094/api';
+  registerModel = {
+    displayName: '',
+    email: '',
+    password: ''
+  };
 
-  registerData: RegisterDTO = { displayName: '', email: '', password: '' };
-  loginData:    LoginDTO    = { email: '', password: '' };
+  loginModel = {
+    email: '',
+    password: ''
+  };
 
-  serverMessage = '';
-  members: any[] = [];
-
-  constructor(private http: HttpClient) {}
-
-  register(f?: NgForm) {
-    this.serverMessage = '';
-    this.http.post(`${this.apiBase}/account/register`, this.registerData)
-      .subscribe({
-        next: (res) => {
-          this.serverMessage = 'Registered successfully ✅';
-          f?.resetForm();
-          this.loadMembers();
-        },
-        error: (err) => {
-          this.serverMessage = err?.error ?? 'Registration failed';
-        }
-      });
+  register() {
+    console.log('📝 Registration data:', this.registerModel);
+    alert(`נרשמת בהצלחה, ${this.registerModel.displayName}!`);
   }
 
-  login(f?: NgForm) {
-    this.serverMessage = '';
-    this.http.post(`${this.apiBase}/account/login`, this.loginData)
-      .subscribe({
-        next: (res) => {
-          this.serverMessage = 'Logged in ✅';
-          f?.resetForm();
-        },
-        error: (err) => {
-          this.serverMessage = err?.error ?? 'Login failed';
-        }
-      });
-  }
-
-  loadMembers() {
-    this.http.get<any[]>(`${this.apiBase}/members`)
-      .subscribe({
-        next: (res) => this.members = res ?? [],
-        error: (err) => console.error(err)
-      });
+  login() {
+    console.log('🔐 Login data:', this.loginModel);
+    alert(`ברוך הבא ${this.loginModel.email}!`);
   }
 }

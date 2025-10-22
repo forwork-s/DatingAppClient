@@ -1,46 +1,22 @@
-<div style="max-width: 1000px; margin: 40px auto; font-family: system-ui, Arial;">
-  <h1>{{ title }}</h1>
+<div class="container">
+  <h1 class="title">💘 Dating App</h1>
 
-  <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;">
-
-    <!-- Register -->
-    <form #registerForm="ngForm" (ngSubmit)="register(registerForm)"
-          style="border:1px solid #ccc; padding:16px; border-radius:12px; width:300px;">
-      <h2>Register</h2>
-      <input name="displayName" [(ngModel)]="registerData.displayName" placeholder="Display name" required
-             style="width:100%; padding:8px; margin:6px 0;">
-      <input type="email" name="email" [(ngModel)]="registerData.email" placeholder="Email" required
-             style="width:100%; padding:8px; margin:6px 0;">
-      <input type="password" name="password" [(ngModel)]="registerData.password" placeholder="Password" required
-             style="width:100%; padding:8px; margin:6px 0;">
-      <button type="submit" [disabled]="registerForm.invalid" style="padding:8px 12px;">Register</button>
+  <div class="card">
+    <h2>הרשמה</h2>
+    <form (ngSubmit)="register()">
+      <input type="text" [(ngModel)]="registerModel.displayName" name="displayName" placeholder="שם משתמש" required>
+      <input type="email" [(ngModel)]="registerModel.email" name="email" placeholder="אימייל" required>
+      <input type="password" [(ngModel)]="registerModel.password" name="password" placeholder="סיסמה" required>
+      <button type="submit" class="btn register-btn">הרשם</button>
     </form>
-
-    <!-- Login -->
-    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)"
-          style="border:1px solid #ccc; padding:16px; border-radius:12px; width:300px;">
-      <h2>Login</h2>
-      <input type="email" name="email" [(ngModel)]="loginData.email" placeholder="Email" required
-             style="width:100%; padding:8px; margin:6px 0;">
-      <input type="password" name="password" [(ngModel)]="loginData.password" placeholder="Password" required
-             style="width:100%; padding:8px; margin:6px 0;">
-      <button type="submit" [disabled]="loginForm.invalid" style="padding:8px 12px;">Login</button>
-    </form>
-
-    <!-- Server feedback -->
-    <div *ngIf="serverMessage" style="min-width:200px; color:#0a0; font-weight:600;">
-      {{ serverMessage }}
-    </div>
   </div>
 
-  <hr style="margin:24px 0;">
-
-  <div>
-    <button (click)="loadMembers()" style="padding:8px 12px;">Load members</button>
-    <ul>
-      <li *ngFor="let m of members">
-        {{ m.displayName }} — {{ m.email }}
-      </li>
-    </ul>
+  <div class="card">
+    <h2>התחברות</h2>
+    <form (ngSubmit)="login()">
+      <input type="email" [(ngModel)]="loginModel.email" name="loginEmail" placeholder="אימייל" required>
+      <input type="password" [(ngModel)]="loginModel.password" name="loginPassword" placeholder="סיסמה" required>
+      <button type="submit" class="btn login-btn">התחבר</button>
+    </form>
   </div>
 </div>
